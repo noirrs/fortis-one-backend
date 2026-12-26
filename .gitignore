@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+dev.env*
+*.pem
+*.key
+
+# build output
+/tmp/
+/api
+
+# GeoLite2 is licensed by MaxMind and may not be redistributed
+data/*.mmdb
+
+.DS_Store

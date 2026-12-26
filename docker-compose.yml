@@ -1,0 +1,18 @@
+# Local development dependencies only. Nothing here is hardened for production:
+# Vault runs in dev mode (in-memory, fixed token) and Mongo/Redis have no auth.
+# Every port is bound to loopback.
+services:
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo-data:/data/db"]
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+  vault:
+    image: hashicorp/vault:1.18
+    cap_add: ["IPC_LOCK"]
+    command: ["server", "-dev", "-dev-root-token-id=dev-only-token", "-dev-listen-address=0.0.0.0:8200"]
+    ports: ["127.0.0.1:8200:8200"]
+volumes:
+  mongo-data:

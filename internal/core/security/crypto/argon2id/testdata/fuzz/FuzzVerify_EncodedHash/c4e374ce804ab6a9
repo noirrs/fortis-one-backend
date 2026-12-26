@@ -1,0 +1,2 @@
+go test fuzz v1
+string("$argon2id$$m=0,t=0,p=0$$")
